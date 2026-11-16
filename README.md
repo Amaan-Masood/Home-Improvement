@@ -1,12 +1,12 @@
-# Grants4 Home Improvements
+# Home Improvement Services Ltd
 
-Next.js website for Grants4 Home Improvements. The project includes the full service catalogue, brand assets, responsive layouts and the assessment enquiry form.
+Next.js website for Home Improvement Services Ltd. The project includes the full service catalogue, brand assets, responsive layouts and the assessment enquiry form.
 
 ## Deploy to Vercel
 
 1. Extract the ZIP and push the extracted files to a GitHub repository. The directory containing `package.json` is the project root.
 2. In Vercel, choose **Add New → Project**, import the repository and select the **Next.js** preset. This project uses Node.js 24.
-3. For online enquiries, complete the database setup below before deploying. You can launch with the phone enquiry option by deploying before you connect a database.
+3. Complete the database setup below before launching online bookings.
 4. Deploy. If you connect a custom domain, set `SITE_URL` to its full origin, such as https://www.example.co.uk, and deploy again. Without this setting, the sitemap and canonical URLs use the Vercel production domain.
 
 You can also run `npx vercel --prod` in the extracted project folder.
@@ -23,7 +23,7 @@ FROM enquiries
 ORDER BY created_at DESC;
 ```
 
-`DATABASE_URL` is a server-side secret. The form writes to the connected database and returns an eight-character enquiry reference. Without `DATABASE_URL`, the contact page displays the business phone number for assessment requests.
+`DATABASE_URL` is a server-side secret. The form writes to the connected database and returns an eight-character booking reference. A customer’s optional monthly electricity bill is saved with their enquiry notes. The form enables submissions when `DATABASE_URL` is configured.
 
 ## Run locally
 

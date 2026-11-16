@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowDown, ArrowUpRight, BadgeCheck, ClipboardCheck, Leaf, MapPin, Sun } from "lucide-react";
 import { Callout, FAQList, ProcessSteps, QuoteLink, TextLink } from "@/components/site-shell";
-import { categories } from "@/lib/grants4";
+import { categories } from "@/lib/site-content";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -13,7 +13,7 @@ export default function HomePage() {
           <div className="hero-copy">
             <p className="eyebrow hero-eyebrow"><span /> Birmingham &amp; West Midlands</p>
             <h1 id="home-title">Warmer homes.<br /><em>Smarter energy.</em></h1>
-            <p className="hero-description">Explore solar, heating and insulation upgrades for your home. We’ll help you compare your options, check available funding and get a quote from a suitable installer.</p>
+            <p className="hero-description">Manage solar, heating and insulation upgrades for your home. We arrange your free assessment, check your grant eligibility, and manage installation with our certified partners.</p>
             <div className="hero-actions">
               <QuoteLink />
               <a className="hero-secondary" href="#home-upgrades">Explore services <ArrowDown size={16} aria-hidden /></a>
@@ -38,7 +38,7 @@ export default function HomePage() {
         </div>
         <div className="trust-row">
           <div><span><ClipboardCheck size={22} aria-hidden /></span>Free initial assessment</div>
-          <div><span><BadgeCheck size={22} aria-hidden /></span>Qualified installer referrals</div>
+          <div><span><BadgeCheck size={22} aria-hidden /></span>MCS-certified installation partners</div>
           <div><span><MapPin size={22} aria-hidden /></span>Local to the West Midlands</div>
         </div>
       </section>
@@ -70,12 +70,12 @@ export default function HomePage() {
             <span className="funding-icon"><Leaf size={22} aria-hidden /></span>
             <p className="eyebrow">Grants &amp; funding</p>
             <h2 id="funding-title">Could you get help with the cost?</h2>
-            <p>See which schemes could support your upgrade and find out where to check if you qualify.</p>
+            <p>We’ll check which funding options could help with your upgrade as part of your free assessment.</p>
             <a className="text-link text-link--light" href="/grants">See funding options <ArrowUpRight size={17} aria-hidden /></a>
           </div>
           <div className="funding-options">
-            <a href="/grants#boiler-upgrade-scheme">
-              <div><h3>Boiler Upgrade Scheme</h3><p>Support for eligible heat pump installations.</p></div>
+            <a href="/grants#heat-pump-funding">
+              <div><h3>Heat pump funding</h3><p>Support for eligible heat pump installations.</p></div>
               <ArrowUpRight size={21} aria-hidden />
             </a>
             <a href="/grants#warm-homes-local-grant">
@@ -94,7 +94,7 @@ export default function HomePage() {
           <p className="eyebrow">How it works</p>
           <h2 id="process-title">From first questions to a clear quote.</h2>
           <ProcessSteps />
-          <TextLink href="/about">About Grants4</TextLink>
+          <TextLink href="/about">About us</TextLink>
         </div>
       </section>
 

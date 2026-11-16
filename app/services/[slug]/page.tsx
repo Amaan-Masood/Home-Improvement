@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Check, CircleCheck } from "lucide-react";
 import { Breadcrumb, Callout, QuoteLink, TextLink } from "@/components/site-shell";
-import { categories, services } from "@/lib/grants4";
+import { categories, services } from "@/lib/site-content";
 import { ServiceCard } from "@/components/service-card";
 
 type ServicePageProps = { params: Promise<{ slug: string }> };

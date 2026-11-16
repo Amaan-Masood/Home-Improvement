@@ -1,6 +1,6 @@
 import { getSiteOrigin } from "@/lib/site-origin";
 import type { MetadataRoute } from "next";
-import { services } from "@/lib/grants4";
+import { services } from "@/lib/site-content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getSiteOrigin();

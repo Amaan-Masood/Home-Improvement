@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { Footer, Header } from "@/components/site-shell";
-import { company } from "@/lib/grants4";
+import { company } from "@/lib/site-content";
 import { getSiteOrigin } from "@/lib/site-origin";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteOrigin()),
-  title: { default: "Grants4 Home Improvements | Birmingham & West Midlands", template: "%s | Grants4 Home Improvements" },
-  description: "Explore solar panels, battery storage, heating, insulation and EV charging. Request a free home energy assessment with Grants4 in Birmingham and the West Midlands.",
+  title: { default: company.brand + " | Birmingham & West Midlands", template: "%s | " + company.brand },
+  description: "Book a free assessment for solar installation, heating, insulation or EV charging in Birmingham and the West Midlands.",
   icons: { icon: "/favicon.png" },
   openGraph: {
     siteName: company.brand,

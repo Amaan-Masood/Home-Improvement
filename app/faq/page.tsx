@@ -3,7 +3,7 @@ import { Breadcrumb, Callout, FAQList } from "@/components/site-shell";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
-  description: "Find answers about Grants4 assessments, grants, installer referrals, solar batteries, areas we cover and quotes.",
+  description: "Find answers about free home assessments, grant eligibility, solar installation, battery storage and quotes.",
   alternates: { canonical: "/faq" },
 };
 

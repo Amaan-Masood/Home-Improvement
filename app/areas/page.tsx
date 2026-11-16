@@ -4,7 +4,7 @@ import { Breadcrumb, Callout } from "@/components/site-shell";
 
 export const metadata: Metadata = {
   title: "Areas We Cover",
-  description: "Ask Grants4 about home energy upgrades in Birmingham and across the West Midlands. Service and installer availability vary by postcode.",
+  description: "Book a free assessment for home energy upgrades in Birmingham and across the West Midlands. Service availability varies by postcode.",
   alternates: { canonical: "/areas" },
 };
 

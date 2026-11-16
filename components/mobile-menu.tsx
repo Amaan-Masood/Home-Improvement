@@ -1,5 +1,6 @@
 "use client";
 
+import { assessmentLabel } from "@/lib/site-content";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 
@@ -35,7 +36,7 @@ export function MobileMenu({ links }: { links: readonly { href: string; label: s
         {links.map(({ href, label }) => (
           <a key={href} href={href} onClick={() => closeMenu(href)}>{label}</a>
         ))}
-        <a className="button button--dark" href="/contact">Get a quote</a>
+        <a className="button button--dark" href="/contact" onClick={() => closeMenu("/contact")}>{assessmentLabel}</a>
       </nav>
     </details>
   );

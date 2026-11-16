@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumb, Callout } from "@/components/site-shell";
 import { ServiceCard } from "@/components/service-card";
-import { categories, services } from "@/lib/grants4";
+import { categories, services } from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "Home Energy Services",

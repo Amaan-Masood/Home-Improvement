@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { categories, type Service } from "@/lib/grants4";
+import { categories, type Service } from "@/lib/site-content";
 
 export function ServiceCard({ service, related = false }: { service: Service; related?: boolean }) {
   const category = categories.find(({ id }) => id === service.category);

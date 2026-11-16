@@ -1,5 +1,5 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronRight, MapPin, Phone } from "lucide-react";
-import { company, faqs, services, steps } from "@/lib/grants4";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronRight, MapPin } from "lucide-react";
+import { assessmentLabel, company, faqs, services, steps } from "@/lib/site-content";
 import { MobileMenu } from "./mobile-menu";
 
 const navigation = [
@@ -9,14 +9,14 @@ const navigation = [
   { href: "/about", label: "About" },
 ] as const;
 
-function Brand({ light = false }: { light?: boolean }) {
+function Brand() {
   return (
-    <a className="brand" href="/" aria-label="Grants4 Home Improvements home">
+    <a className="brand" href="/" aria-label={company.brand + " home"}>
       <img
-        src={light ? "/media/grants4-logo-light.webp" : "/media/grants4-logo.webp"}
-        alt="Grants4 Home Improvements"
-        width="218"
-        height="54"
+        src="/media/home-improvement-services-logo.webp"
+        alt={company.brand}
+        width="1100"
+        height="176"
       />
     </a>
   );
@@ -31,12 +31,8 @@ export function Header() {
           {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <div className="header-actions">
-          <a className="header-phone" href={company.phoneHref} aria-label={"Call " + company.phone}>
-            <Phone size={17} aria-hidden />
-            <span>{company.phone}</span>
-          </a>
           <a className="button button--dark header-quote" href="/contact">
-            Get a quote <ArrowUpRight size={17} aria-hidden />
+            {assessmentLabel} <ArrowUpRight size={17} aria-hidden />
           </a>
           <MobileMenu links={navigation} />
         </div>
@@ -52,8 +48,8 @@ export function Footer() {
       <div className="site-width">
         <div className="footer-grid">
           <div className="footer-intro">
-            <Brand light />
-            <p>Help choosing home energy upgrades in Birmingham and the West Midlands.</p>
+            <Brand />
+            <p>Solar installations and home energy upgrades across Birmingham and the West Midlands.</p>
           </div>
           <nav aria-label="Popular services">
             <h2>Popular services</h2>
@@ -63,7 +59,7 @@ export function Footer() {
             <a href="/services">View all services</a>
           </nav>
           <nav aria-label="Website information">
-            <h2>Grants4</h2>
+            <h2>Company</h2>
             <a href="/about">About us</a>
             <a href="/grants">Grants & funding</a>
             <a href="/areas">Areas we cover</a>
@@ -72,13 +68,12 @@ export function Footer() {
           </nav>
           <div className="footer-contact">
             <h2>Get in touch</h2>
-            <a href={company.phoneHref}><Phone size={16} aria-hidden /> {company.phone}</a>
             <span><MapPin size={17} aria-hidden /> Birmingham, West Midlands</span>
-            <a className="footer-quote" href="/contact">Request an assessment <ArrowUpRight size={15} aria-hidden /></a>
+            <a className="footer-quote" href="/contact">{assessmentLabel} <ArrowUpRight size={15} aria-hidden /></a>
           </div>
         </div>
         <div className="footer-legal">
-          <p>{company.brand} is a trading name of {company.legalName}. Registered in England and Wales, company no. <a href={company.register}>{company.companyNumber}</a>. Registered office {company.address}.</p>
+          <p>{company.brand}. Registered in England and Wales, company no. {company.companyNumber}. Registered office {company.address}.</p>
           <a href="/privacy">Privacy notice</a>
         </div>
       </div>
@@ -100,7 +95,7 @@ export function Breadcrumb({ items = [] }: { items?: { label: string; href?: str
   );
 }
 
-export function QuoteLink({ label = "Request a free assessment", href = "/contact", dark = false }: {
+export function QuoteLink({ label = assessmentLabel, href = "/contact", dark = false }: {
   label?: string;
   href?: string;
   dark?: boolean;
