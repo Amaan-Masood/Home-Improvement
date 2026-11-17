@@ -72,6 +72,7 @@ export function Footer() {
           </nav>
           <div className="footer-contact">
             <h2>Get in touch</h2>
+            <a href={company.phoneHref}><Phone size={17} aria-hidden="true" /> {company.phone}</a>
             <span><MapPin size={17} aria-hidden /> Birmingham, West Midlands</span>
             <a className="footer-quote" href="/contact">{assessmentLabel} <ArrowUpRight size={15} aria-hidden /></a>
           </div>

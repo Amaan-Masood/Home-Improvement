@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { MapPin } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { Breadcrumb } from "@/components/site-shell";
 import { EnquiryForm, EnquirySuccess } from "@/components/enquiry-form";
-import { assessmentLabel, enquiryOptions } from "@/lib/site-content";
+import { assessmentLabel, company, enquiryOptions } from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "Book a Free Home Energy Assessment",
@@ -35,6 +35,10 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           />
         )}
         <div className="contact-methods">
+          <div className="contact-method">
+            <span className="contact-icon"><Phone size={21} aria-hidden="true" /></span>
+            <div><p>Call us</p><a href={company.phoneHref}>{company.phone}</a></div>
+          </div>
           <div className="contact-method">
             <span className="contact-icon"><MapPin size={21} aria-hidden /></span>
             <div><p>Areas we cover</p><a href="/areas">Birmingham &amp; the West Midlands</a></div>
