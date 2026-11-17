@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronRight, MapPin } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronRight, MapPin, Phone } from "lucide-react";
 import { assessmentLabel, company, faqs, services, steps } from "@/lib/site-content";
 import { MobileMenu } from "./mobile-menu";
 
@@ -13,10 +13,10 @@ function Brand() {
   return (
     <a className="brand" href="/" aria-label={company.brand + " home"}>
       <img
-        src="/media/home-improvement-services-logo.webp"
+        src="/media/home-improvement-services-final.webp"
         alt={company.brand}
-        width="1100"
-        height="176"
+        width="1200"
+        height="256"
       />
     </a>
   );
@@ -31,6 +31,10 @@ export function Header() {
           {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <div className="header-actions">
+          <a className="header-phone" href={company.phoneHref} aria-label={"Call " + company.phone}>
+            <Phone size={20} aria-hidden="true" />
+            <span>{company.phone}</span>
+          </a>
           <a className="button button--dark header-quote" href="/contact">
             {assessmentLabel} <ArrowUpRight size={17} aria-hidden />
           </a>

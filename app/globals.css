@@ -535,3 +535,60 @@ button, summary { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+.header-phone { display: inline-flex; gap: 7px; align-items: center; justify-content: center; min-height: 44px; white-space: nowrap; font-size: .9rem; font-weight: 700; }
+.header-phone:hover { color: var(--accent); }
+.header-phone svg { flex-shrink: 0; }
+@media (min-width: 971px) and (max-width: 1280px) {
+  .header-inner { gap: 16px; }
+  .desktop-nav { gap: 16px; }
+  .brand img { width: 205px; }
+  .header-quote { display: none; }
+  .header-actions { gap: 10px; }
+}
+@media (max-width: 970px) {
+  .header-phone { width: 44px; border: 1px solid var(--line); border-radius: 8px; }
+  .header-phone span { display: none; }
+}
+@media (max-width: 478px) {
+  .site-header .brand { flex: 1; min-width: 0; }
+  .site-header .brand img { width: 100%; max-width: 218px; }
+  .header-actions { flex-shrink: 0; }
+}
+.whatsapp-link {
+  position: fixed;
+  z-index: 7;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  border-radius: 999px;
+}
+.whatsapp-message {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 4px 16px #12352620;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.whatsapp-button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border: 1px solid #b3f9cd;
+  border-radius: 50%;
+  background: #08713e;
+  color: #fff;
+  box-shadow: 0 0 0 4px #27b96a22, 0 0 20px #27b96a60;
+  transition: transform 180ms ease;
+}
+.whatsapp-link:hover .whatsapp-button { transform: translateY(-2px); }
+.whatsapp-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
+.site-footer { padding-bottom: max(88px, calc(env(safe-area-inset-bottom) + 72px)); }

@@ -1,6 +1,9 @@
 export const company = {
   brand: "Home Improvement Services Ltd",
   companyNumber: "16590589",
+  phone: "07508 693 030",
+  phoneHref: "tel:+447508693030",
+  whatsappHref: "https://wa.me/447508693030",
   address: "20 Ilsley Road, Birmingham, England, B23 6EP",
 };
 
