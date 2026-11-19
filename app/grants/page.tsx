@@ -36,7 +36,7 @@ export default function GrantsPage() {
         <Breadcrumb items={[{ label: "Grants & funding" }]} />
         <header className="page-heading">
           <h1>Grants &amp; funding</h1>
-          <p>Book a free assessment and we’ll check which funding options could help with your home energy upgrade. Eligibility and funding depend on your property and the relevant scheme.</p>
+          <p>Book a free quotation and we’ll check which funding options could help with your home energy upgrade. Eligibility and funding depend on your property and the relevant scheme.</p>
         </header>
         <div className="page-content">
           <div className="scheme-list">

@@ -1,5 +1,5 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronRight, MapPin, Phone } from "lucide-react";
-import { assessmentLabel, company, faqs, services, steps } from "@/lib/site-content";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronRight, Mail, MapPin, Phone } from "lucide-react";
+import { quotationLabel, company, faqs, services, steps } from "@/lib/site-content";
 import { MobileMenu } from "./mobile-menu";
 
 const navigation = [
@@ -36,7 +36,7 @@ export function Header() {
             <span>{company.phone}</span>
           </a>
           <a className="button button--dark header-quote" href="/contact">
-            {assessmentLabel} <ArrowUpRight size={17} aria-hidden />
+            {quotationLabel} <ArrowUpRight size={17} aria-hidden />
           </a>
           <MobileMenu links={navigation} />
         </div>
@@ -72,8 +72,10 @@ export function Footer() {
           </nav>
           <div className="footer-contact">
             <h2>Get in touch</h2>
+            <a href={company.phoneHref}><Phone size={17} aria-hidden="true" /> {company.phone}</a>
+            <a className="company-email" href={"mailto:" + company.email}><Mail size={17} aria-hidden="true" /> {company.email}</a>
             <span><MapPin size={17} aria-hidden /> Birmingham, West Midlands</span>
-            <a className="footer-quote" href="/contact">{assessmentLabel} <ArrowUpRight size={15} aria-hidden /></a>
+            <a className="footer-quote" href="/contact">{quotationLabel} <ArrowUpRight size={15} aria-hidden /></a>
           </div>
         </div>
         <div className="footer-legal">
@@ -99,7 +101,7 @@ export function Breadcrumb({ items = [] }: { items?: { label: string; href?: str
   );
 }
 
-export function QuoteLink({ label = assessmentLabel, href = "/contact", dark = false }: {
+export function QuoteLink({ label = quotationLabel, href = "/contact", dark = false }: {
   label?: string;
   href?: string;
   dark?: boolean;

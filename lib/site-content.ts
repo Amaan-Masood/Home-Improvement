@@ -1,5 +1,6 @@
 export const company = {
   brand: "Home Improvement Services Ltd",
+  email: "homeimprovementservices8@gmail.com",
   companyNumber: "16590589",
   phone: "07508 693 030",
   phoneHref: "tel:+447508693030",
@@ -7,7 +8,7 @@ export const company = {
   address: "20 Ilsley Road, Birmingham, England, B23 6EP",
 };
 
-export const assessmentLabel = "Book your free assessment";
+export const quotationLabel = "Book your free quotation";
 
 export type Category = "solar" | "heating" | "insulation" | "ev";
 
@@ -250,7 +251,7 @@ export const faqs = [
 export const steps = [
   {
     title: "Tell us about your home",
-    description: "Book a free assessment and tell us your postcode and the upgrades you’re considering.",
+    description: "Book a free quotation and tell us your postcode and the upgrades you’re considering.",
   },
   {
     title: "Talk through your options",
@@ -260,4 +261,21 @@ export const steps = [
     title: "Review a tailored quote",
     description: "We’ll set out the work, costs and warranties, then arrange installation if you choose to go ahead.",
   },
+];
+
+
+export const quotationServices = [
+  { value: "air-source-heat-pumps", label: "ASHP (air source heat pump)" },
+  { value: "solar-panels", label: "Solar panels + inverter" },
+];
+
+export const propertyTypes = [
+  { value: "house", label: "House" },
+  { value: "bungalow", label: "Bungalow" },
+  { value: "flat-maisonette", label: "Flat/Maisonette" },
+];
+
+export const tenureTypes = [
+  { value: "owner", label: "Private Owner" },
+  { value: "tenant", label: "Private Tenant" },
 ];
