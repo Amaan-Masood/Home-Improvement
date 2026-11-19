@@ -450,8 +450,12 @@ button, summary { cursor: pointer; }
 .thankyou-icon { display: grid; place-items: center; width: 51px; height: 51px; color: var(--accent); background: var(--sage); border-radius: 50%; }
 
 @media (max-width: 1150px) {
-  .header-actions { gap: 12px; }
-  .desktop-nav { gap: 19px; }
+  .header-inner { gap: clamp(12px, 1.6vw, 18px); }
+  .brand img { width: clamp(174px, 18vw, 205px); }
+  .header-actions { gap: 10px; }
+  .desktop-nav { gap: clamp(11px, 1.55vw, 17px); }
+  .desktop-nav a { font-size: .87rem; }
+  .header-quote { min-height: 42px; gap: 7px; padding: 9px 11px; font-size: .87rem; }
   .hero-copy { padding-inline: clamp(23px, 3.5vw, 49px); }
   .hero-copy h1 { font-size: clamp(2.65rem, 5.05vw, 3.9rem); }
   .hero-actions { column-gap: 10px; }
@@ -567,9 +571,9 @@ button, summary { cursor: pointer; }
 .header-phone:hover { color: var(--accent); }
 .header-phone svg { flex-shrink: 0; }
 @media (min-width: 971px) and (max-width: 1280px) {
-  .header-inner { gap: 16px; }
-  .desktop-nav { gap: 16px; }
-  .brand img { width: 205px; }
+  .header-inner { gap: clamp(12px, 1.6vw, 18px); }
+  .desktop-nav { gap: clamp(11px, 1.55vw, 17px); }
+  .brand img { width: clamp(174px, 18vw, 205px); }
   .header-actions { gap: 10px; }
 }
 @media (max-width: 970px) {
