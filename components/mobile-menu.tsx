@@ -33,7 +33,6 @@ export function MobileMenu({ links }: { links: readonly { href: string; label: s
         <span className="visually-hidden">Main menu</span>
       </summary>
       <nav aria-label="Mobile main navigation" className="mobile-menu-panel">
-        <a href="/" onClick={() => closeMenu("/")}>Home</a>
         {links.map(({ href, label }) => (
           <a key={href} href={href} onClick={() => closeMenu(href)}>{label}</a>
         ))}

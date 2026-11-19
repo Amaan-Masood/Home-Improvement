@@ -74,18 +74,18 @@ export function EnquiryForm({ initialService, initialError, available }: {
   return (
     <section className="form-card" aria-labelledby="enquiry-heading">
       <h2 id="enquiry-heading">Your details</h2>
-      <p className="form-help" id="enquiry-help">Tell us what you need. Fields marked optional can be left blank.</p>
+      <p className="form-help" id="enquiry-help"><span className="required-mark" aria-hidden="true">*</span> Required fields. Fields marked optional can be left blank.</p>
       {!available && <p className="form-status" id="booking-status" role="status">Online requests are temporarily unavailable. Please email us to request your quotation. <a href={"mailto:" + company.email}>{company.email}</a></p>}
       <form method="post" action="/api/enquiries" aria-describedby={available ? "enquiry-help" : "enquiry-help booking-status"} onSubmit={handleSubmit}>
         <fieldset className="quote-form" disabled={!available || submitting}>
           <legend className="visually-hidden">Quotation request</legend>
           <div className="form-pair">
             <div className="field">
-              <label htmlFor="name">Full name</label>
+              <label htmlFor="name">Full name <span className="required-mark" aria-hidden="true">*</span></label>
               <input required id="name" name="name" autoComplete="name" minLength={2} maxLength={120} />
             </div>
             <div className="field">
-              <label htmlFor="phone">Your phone number</label>
+              <label htmlFor="phone">Your phone number <span className="required-mark" aria-hidden="true">*</span></label>
               <input required id="phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" minLength={10} maxLength={30} />
             </div>
           </div>
@@ -95,12 +95,12 @@ export function EnquiryForm({ initialService, initialError, available }: {
               <input id="email" name="email" type="email" autoComplete="email" maxLength={254} />
             </div>
             <div className="field">
-              <label htmlFor="postcode">Installation postcode</label>
+              <label htmlFor="postcode">Installation postcode <span className="required-mark" aria-hidden="true">*</span></label>
               <input required id="postcode" name="postcode" autoComplete="postal-code" autoCapitalize="characters" spellCheck={false} maxLength={12} placeholder="e.g. B23 6EP" />
             </div>
           </div>
           <div className="field">
-            <label htmlFor="service">What are you interested in?</label>
+            <label htmlFor="service">What are you interested in? <span className="required-mark" aria-hidden="true">*</span></label>
             <select required id="service" name="service" defaultValue={initialService}>
               <option value="" disabled>Choose an option</option>
               {quotationServices.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
@@ -108,14 +108,14 @@ export function EnquiryForm({ initialService, initialError, available }: {
           </div>
           <div className="form-pair">
             <div className="field">
-              <label htmlFor="property">Property type</label>
+              <label htmlFor="property">Property type <span className="required-mark" aria-hidden="true">*</span></label>
               <select required id="property" name="property" defaultValue="">
                 <option value="" disabled>Choose property type</option>
                 {propertyTypes.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
               </select>
             </div>
             <div className="field">
-              <label htmlFor="tenure">Are you the owner or tenant?</label>
+              <label htmlFor="tenure">Are you the owner or tenant? <span className="required-mark" aria-hidden="true">*</span></label>
               <select required id="tenure" name="tenure" defaultValue="">
                 <option value="" disabled>Choose tenure type</option>
                 {tenureTypes.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
