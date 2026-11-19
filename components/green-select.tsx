@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, ChevronDown } from "lucide-react";
-import { useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
+import { useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 
 type GreenSelectOption = { value: string; label: string };
 
@@ -29,8 +29,50 @@ export function GreenSelect({
   const selectedIndex = options.findIndex((option) => option.value === selectedValue);
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(selectedIndex + 1);
+  const [menuLayout, setMenuLayout] = useState({ above: false, maxHeight: 260 });
   const selectedOption = options[selectedIndex];
   const listboxId = `${id}-listbox`;
+
+  useLayoutEffect(() => {
+    if (!open) return;
+
+    function updatePosition() {
+      const trigger = root.current?.querySelector(".green-select__trigger");
+      const menu = root.current?.querySelector(".green-select__listbox");
+      if (!trigger || !menu) return;
+
+      const triggerBounds = trigger.getBoundingClientRect();
+      const desiredHeight = Math.min(menu.scrollHeight, 260, window.innerHeight * 0.42);
+      const spaceBelow = window.innerHeight - triggerBounds.bottom - 12;
+      const spaceAbove = triggerBounds.top - 12;
+      const above = spaceBelow < desiredHeight && spaceAbove > spaceBelow;
+      const availableSpace = above ? spaceAbove : spaceBelow;
+      const maxHeight = Math.max(72, Math.min(260, window.innerHeight * 0.42, availableSpace));
+
+      setMenuLayout((current) => current.above === above && current.maxHeight === maxHeight
+        ? current
+        : { above, maxHeight });
+    }
+
+    function handleResize() {
+      const trigger = root.current?.querySelector(".green-select__trigger");
+      if (trigger) {
+        const bounds = trigger.getBoundingClientRect();
+        if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) {
+          trigger.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
+      }
+      updatePosition();
+    }
+
+    updatePosition();
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [open]);
 
   function choose(index: number) {
     const option = options[index - 1];
@@ -100,7 +142,13 @@ export function GreenSelect({
         <ChevronDown size={18} aria-hidden="true" />
       </button>
       {open && (
-        <div className="green-select__listbox" id={listboxId} role="listbox" aria-labelledby={labelId}>
+        <div
+          className={`green-select__listbox${menuLayout.above ? " green-select__listbox--above" : ""}`}
+          id={listboxId}
+          role="listbox"
+          aria-labelledby={labelId}
+          style={{ maxHeight: menuLayout.maxHeight }}
+        >
           <div
             id={`${listboxId}-option-0`}
             className="green-select__option green-select__option--placeholder"

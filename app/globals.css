@@ -412,18 +412,28 @@ button, summary { cursor: pointer; }
 }
 .field :is(input, .green-select__trigger, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
 .green-select { position: relative; min-width: 0; }
-.green-select__trigger { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; cursor: pointer; }
+.green-select__trigger {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; cursor: pointer;
+  min-height: clamp(42px, 6.5vh, 47px); padding: clamp(7px, 1.1vh, 9px) clamp(9px, 1vw, 11px);
+  font-size: clamp(.9rem, .45vw + .8rem, 1rem);
+}
+.green-select__trigger > span { min-width: 0; overflow-wrap: anywhere; }
+.green-select__trigger svg { flex-shrink: 0; }
 .green-select__trigger[aria-expanded="true"] { border-color: var(--accent); }
 .green-select__trigger[aria-invalid="true"] { border-color: #a33223; }
 .green-select__placeholder { color: var(--muted); }
 .green-select__listbox {
-  position: absolute; z-index: 12; top: calc(100% + 4px); right: 0; left: 0; max-height: 240px; overflow-y: auto;
+  position: absolute; z-index: 12; top: calc(100% + 4px); right: 0; left: 0; max-height: min(260px, 42vh, calc(100vh - 24px));
+  max-height: min(260px, 42dvh, calc(100dvh - 24px)); overflow-y: auto; overscroll-behavior: contain;
   padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: 0 12px 24px #143a2324;
 }
+.green-select__listbox--above { top: auto; bottom: calc(100% + 4px); }
 .green-select__option {
-  min-height: 42px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 9px 11px; border-radius: 5px; color: var(--ink); cursor: pointer;
+  min-height: clamp(36px, 6.4vh, 42px); display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: clamp(7px, 1.2vh, 9px) clamp(8px, 1vw, 11px); border-radius: 5px; color: var(--ink);
+  font-size: clamp(.87rem, .8vw + .55rem, 1rem); cursor: pointer;
 }
+.green-select__option > span { min-width: 0; overflow-wrap: anywhere; }
 .green-select__option:not(.green-select__option--placeholder)[aria-selected="true"],
 .green-select__option:not(.green-select__option--placeholder):hover { background: var(--forest); color: #fff; }
 .green-select__option--placeholder { color: var(--muted); cursor: default; }
