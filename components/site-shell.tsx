@@ -3,7 +3,9 @@ import { quotationLabel, company, faqs, services, steps } from "@/lib/site-conte
 import { MobileMenu } from "./mobile-menu";
 
 const navigation = [
+  { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
+  { href: "/contact", label: "Contact" },
   { href: "/grants", label: "Grants & funding" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/about", label: "About" },
