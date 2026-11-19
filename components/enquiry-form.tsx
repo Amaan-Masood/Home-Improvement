@@ -3,6 +3,7 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { company, propertyTypes, quotationServices, tenureTypes } from "@/lib/site-content";
+import { GreenSelect } from "./green-select";
 
 type EnquiryResponse = { reference?: string; error?: string; field?: string };
 
@@ -31,6 +32,7 @@ export function EnquiryForm({ initialService, initialError, available }: {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(initialError ? "We couldn’t send your quotation request. Check your details and try again." : "");
   const [reference, setReference] = useState("");
+  const [invalidSelection, setInvalidSelection] = useState("");
   const attempt = useRef<{ id: string; payload: string } | null>(null);
   const errorBox = useRef<HTMLParagraphElement>(null);
 
@@ -39,6 +41,14 @@ export function EnquiryForm({ initialService, initialError, available }: {
     if (!available || submitting) return;
     const form = event.currentTarget;
     const fields = Object.fromEntries(new FormData(form));
+    const missingSelection = ["service", "property", "tenure"].find((name) => !fields[name]);
+    if (missingSelection) {
+      setInvalidSelection(missingSelection);
+      setError("Please choose an option for each required selection.");
+      window.requestAnimationFrame(() => document.getElementById(missingSelection)?.focus());
+      return;
+    }
+    setInvalidSelection("");
     const payload = JSON.stringify(fields);
     if (attempt.current?.payload !== payload) {
       attempt.current = { id: crypto.randomUUID(), payload };
@@ -58,7 +68,10 @@ export function EnquiryForm({ initialService, initialError, available }: {
         return;
       }
       setError(result.error ?? "We couldn’t send your quotation request. Please try again.");
-      const field = result.field ? form.elements.namedItem(result.field) : null;
+      const field = result.field && ["service", "property", "tenure"].includes(result.field)
+        ? document.getElementById(result.field)
+        : result.field ? form.elements.namedItem(result.field) : null;
+      if (result.field && ["service", "property", "tenure"].includes(result.field)) setInvalidSelection(result.field);
       if (field instanceof HTMLElement) window.requestAnimationFrame(() => field.focus());
       else window.requestAnimationFrame(() => errorBox.current?.focus());
     } catch {
@@ -100,26 +113,17 @@ export function EnquiryForm({ initialService, initialError, available }: {
             </div>
           </div>
           <div className="field">
-            <label htmlFor="service">What are you interested in? <span className="required-mark" aria-hidden="true">*</span></label>
-            <select required id="service" name="service" defaultValue={initialService}>
-              <option value="" disabled>Choose an option</option>
-              {quotationServices.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
-            </select>
+            <label id="service-label" htmlFor="service">What are you interested in? <span className="required-mark" aria-hidden="true">*</span></label>
+            <GreenSelect id="service" name="service" labelId="service-label" placeholder="Choose an option" options={quotationServices} value={initialService} invalid={invalidSelection === "service"} onSelect={() => { setError(""); setInvalidSelection(""); }} />
           </div>
           <div className="form-pair">
             <div className="field">
-              <label htmlFor="property">Property type <span className="required-mark" aria-hidden="true">*</span></label>
-              <select required id="property" name="property" defaultValue="">
-                <option value="" disabled>Choose property type</option>
-                {propertyTypes.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
-              </select>
+              <label id="property-label" htmlFor="property">Property type <span className="required-mark" aria-hidden="true">*</span></label>
+              <GreenSelect id="property" name="property" labelId="property-label" placeholder="Choose property type" options={propertyTypes} value="" invalid={invalidSelection === "property"} onSelect={() => { setError(""); setInvalidSelection(""); }} />
             </div>
             <div className="field">
-              <label htmlFor="tenure">Are you the owner or tenant? <span className="required-mark" aria-hidden="true">*</span></label>
-              <select required id="tenure" name="tenure" defaultValue="">
-                <option value="" disabled>Choose tenure type</option>
-                {tenureTypes.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
-              </select>
+              <label id="tenure-label" htmlFor="tenure">Are you the owner or tenant? <span className="required-mark" aria-hidden="true">*</span></label>
+              <GreenSelect id="tenure" name="tenure" labelId="tenure-label" placeholder="Choose tenure type" options={tenureTypes} value="" invalid={invalidSelection === "tenure"} onSelect={() => { setError(""); setInvalidSelection(""); }} />
             </div>
           </div>
           <div className="field">
