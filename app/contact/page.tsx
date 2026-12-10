@@ -3,6 +3,8 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Breadcrumb } from "@/components/site-shell";
 import { EnquiryForm, EnquirySuccess } from "@/components/enquiry-form";
 import { quotationLabel, company, quotationServices } from "@/lib/site-content";
+import { getEnquiryEmailConfig } from "@/lib/enquiry-email";
+import { getSiteOrigin } from "@/lib/site-origin";
 
 export const metadata: Metadata = {
   title: "Book a Free Home Energy Quotation",
@@ -14,7 +16,7 @@ type ContactParams = { service?: string; received?: string; error?: string };
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<ContactParams> }) {
   const params = await searchParams;
-  const onlineEnquiries = Boolean(process.env.DATABASE_URL?.trim());
+  const onlineEnquiries = Boolean(getEnquiryEmailConfig(getSiteOrigin()));
   const service = quotationServices.find(({ value }) => value === params.service);
   const reference = typeof params.received === "string" && /^[A-F0-9]{8}$/.test(params.received) ? params.received : "";
   return (

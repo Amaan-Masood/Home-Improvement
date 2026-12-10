@@ -1,7 +1,6 @@
 import { EnquiryError, validateEnquiry, type Enquiry } from "./enquiry-validation";
 
-export type StoreResult = "saved" | "duplicate" | "conflict" | "limited";
-export type EnquiryStore = (data: Enquiry, rateKey: string) => Promise<StoreResult>;
+export type EnquiryDelivery = (data: Enquiry) => Promise<"accepted" | "limited">;
 const maximumBytes = 8192;
 
 async function readBody(request: Request): Promise<string> {
@@ -41,7 +40,7 @@ async function readBody(request: Request): Promise<string> {
   }
 }
 
-export async function handleEnquiry(request: Request, store: EnquiryStore, clientAddress: string, allowedOrigins: string[] = [new URL(request.url).origin]): Promise<Response> {
+export async function handleEnquiry(request: Request, deliver: EnquiryDelivery, allowedOrigins: string[]): Promise<Response> {
   const mime = (request.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
   const wantsJson = mime === "application/json";
   const isForm = mime === "application/x-www-form-urlencoded";
@@ -84,19 +83,15 @@ export async function handleEnquiry(request: Request, store: EnquiryStore, clien
       throw new EnquiryError("The form could not be read.");
     }
     const data = validateEnquiry(input);
-    const bytes = new TextEncoder().encode("quotation:" + clientAddress);
-    const digest = await crypto.subtle.digest("SHA-256", bytes);
-    const rateKey = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
-    const result = await store(data, rateKey);
+    const result = await deliver(data);
     if (result === "limited") throw new EnquiryError("Too many requests. Please wait 15 minutes or email our team.", 429);
-    if (result === "conflict") throw new EnquiryError("Reload the form before changing and resending your details.", 409);
     const reference = data.id.slice(0, 8).toUpperCase();
     return wantsJson
-      ? Response.json({ reference }, { status: result === "duplicate" ? 200 : 201, headers: responseHeaders })
+      ? Response.json({ reference }, { status: 202, headers: responseHeaders })
       : new Response(null, { status: 303, headers: { ...responseHeaders, Location: "/contact?received=" + reference } });
   } catch (error) {
     if (error instanceof EnquiryError) return fail(error);
-    console.error(JSON.stringify({ event: "quotation_storage_failed" }));
-    return fail(new EnquiryError("We couldn’t save your quotation request. Please try again or email our team.", 503));
+    console.error(JSON.stringify({ event: "quotation_email_failed" }));
+    return fail(new EnquiryError("We couldn’t confirm your quotation request. Please try again or email our team.", 503));
   }
 }

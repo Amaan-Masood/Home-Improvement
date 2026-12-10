@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { ArrowDown, ArrowUpRight, BadgeCheck, ClipboardCheck, Leaf, MapPin, Sun } from "lucide-react";
 import { Callout, FAQList, ProcessSteps, QuoteLink, TextLink } from "@/components/site-shell";
 import { categories } from "@/lib/site-content";
+import { businessSchema, StructuredData } from "@/components/structured-data";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
+const heroSizes = "(max-width: 760px) calc(100vw - max(40px, 8vw)), (max-width: 1424px) 46vw, 642px";
 
 export default function HomePage() {
   return (
     <>
+      <StructuredData data={businessSchema()} />
       <section className="site-width home-intro" aria-labelledby="home-title">
         <div className="home-hero">
           <div className="hero-copy">
@@ -20,15 +23,22 @@ export default function HomePage() {
             </div>
           </div>
           <div className="hero-image">
-            <img
-              src="/media/hero-960.webp"
-              srcSet="/media/hero-640.webp 640w, /media/hero-960.webp 960w, /media/hero-1440.webp 1440w"
-              sizes="(max-width: 760px) 100vw, 48vw"
-              alt="A red-brick home with solar panels on its pitched roof"
-              width="1440"
-              height="1080"
-              fetchPriority="high"
-            />
+            <picture>
+              <source
+                type="image/avif"
+                srcSet="/media/hero-480.avif 480w, /media/hero-640.avif 640w, /media/hero-960.avif 960w, /media/hero-1440.avif 1440w"
+                sizes={heroSizes}
+              />
+              <img
+                src="/media/hero-960.webp"
+                srcSet="/media/hero-640.webp 640w, /media/hero-960.webp 960w, /media/hero-1440.webp 1440w"
+                sizes={heroSizes}
+                alt="A red-brick home with solar panels on its pitched roof"
+                width="1440"
+                height="1080"
+                fetchPriority="high"
+              />
+            </picture>
             <a className="image-caption" href="/services/solar-panels">
               <span className="image-caption-icon"><Sun size={20} aria-hidden /></span>
               <span>Solar panels &amp; inverters</span>

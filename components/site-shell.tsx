@@ -15,7 +15,8 @@ function Brand() {
   return (
     <a className="brand" href="/" aria-label={company.brand + " home"}>
       <img
-        src="/media/home-improvement-services-final.webp"
+        src="/media/brand-wordmark-260.webp"
+        srcSet="/media/brand-wordmark-260.webp 1x, /media/brand-wordmark-520.webp 2x"
         alt={company.brand}
         width="1200"
         height="256"

@@ -13,7 +13,6 @@
     "test:security": "tsc --outDir .security-tests --module commonjs --moduleResolution node --esModuleInterop --skipLibCheck --target ES2022 tests/security.test.ts && node --test .security-tests/tests/security.test.js"
   },
   "dependencies": {
-    "@neondatabase/serverless": "1.2.1",
     "lucide-react": "1.31.0",
     "next": "16.4.6",
     "react": "19.2.6",

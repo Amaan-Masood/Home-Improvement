@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { contentSecurityPolicy, securityHeaders } from "./lib/security-headers";
+import { siteIsIndexable } from "./lib/site-origin";
 
 export function proxy(request: NextRequest) {
   const development = process.env.NODE_ENV !== "production";
@@ -14,6 +15,9 @@ export function proxy(request: NextRequest) {
   for (const [key, value] of Object.entries(securityHeaders)) response.headers.set(key, value);
   if (!development) response.headers.set("Strict-Transport-Security", "max-age=31536000");
   response.headers.set("Cache-Control", "private, no-store");
+  if (!siteIsIndexable() || request.nextUrl.pathname.startsWith("/api/")) {
+    response.headers.set("X-Robots-Tag", "noindex");
+  }
   return response;
 }
 

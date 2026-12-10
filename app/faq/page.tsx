@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumb, Callout, FAQList } from "@/components/site-shell";
+import { StructuredData } from "@/components/structured-data";
+import { faqs } from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
@@ -10,6 +12,14 @@ export const metadata: Metadata = {
 export default function FAQPage() {
   return (
     <>
+      <StructuredData data={{
+        "@type": "FAQPage",
+        mainEntity: faqs.map(({ question, answer }) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
+      }} />
       <div className="site-width">
         <Breadcrumb items={[{ label: "FAQs" }]} />
         <header className="page-heading">

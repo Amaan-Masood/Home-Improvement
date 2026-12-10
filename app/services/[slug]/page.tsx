@@ -4,6 +4,8 @@ import { Check, CircleCheck } from "lucide-react";
 import { Breadcrumb, Callout, QuoteLink, TextLink } from "@/components/site-shell";
 import { categories, services } from "@/lib/site-content";
 import { ServiceCard } from "@/components/service-card";
+import { businessId, StructuredData } from "@/components/structured-data";
+import { getSiteOrigin } from "@/lib/site-origin";
 
 type ServicePageProps = { params: Promise<{ slug: string }> };
 
@@ -15,10 +17,13 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
   if (!service) return { title: "Service unavailable" };
+  const path = "/services/" + service.slug;
+  const description = service.summary + " Enquire in Birmingham and the West Midlands.";
   return {
     title: service.name,
-    description: service.summary + " Enquire in Birmingham and the West Midlands.",
-    alternates: { canonical: "/services/" + slug },
+    description,
+    alternates: { canonical: path },
+    openGraph: { title: service.name, description, url: path, images: [{ url: "/media/" + service.image + ".webp", alt: service.alt }] },
   };
 }
 
@@ -33,6 +38,14 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   return (
     <>
+      <StructuredData data={{
+        "@type": "Service",
+        name: service.name,
+        description: service.summary,
+        url: getSiteOrigin() + "/services/" + service.slug,
+        provider: { "@id": businessId() },
+        areaServed: ["Birmingham", "West Midlands"],
+      }} />
       <div className="site-width">
         <Breadcrumb items={[{ label: "Services", href: "/services" }, { label: service.name }]} />
         <section className="detail-hero">
