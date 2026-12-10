@@ -1,6 +1,6 @@
 export const company = {
   brand: "Home Improvement Services Ltd",
-  email: "homeimprovementservices8@gmail.com",
+  email: "contact@homeimprovementservices.uk.com",
   companyNumber: "16590589",
   phone: "07508 693 030",
   phoneHref: "tel:+447508693030",

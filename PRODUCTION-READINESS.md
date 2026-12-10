@@ -16,7 +16,7 @@ The website is prepared for Hostinger’s managed Next.js hosting. Quotation enq
 | `SITE_NOINDEX` | Use `1` on previews. Set `0` on the public domain to publish the sitemap and permit indexing. Use hosting access controls for private staging. |
 | `ENQUIRIES_ENABLED` | Defaults to off. Set `1` once email and abuse controls are configured. |
 | `ENQUIRY_EMAIL_FROM` | Sender address on your verified Resend domain. |
-| `ENQUIRY_EMAIL_TO` | One authorised staff inbox or distribution alias. |
+| `ENQUIRY_EMAIL_TO` | Optional inbox override. The default is `contact@homeimprovementservices.uk.com`. |
 | `RESEND_API_KEY` | Domain-scoped sending API key, kept server-side in hPanel. |
 
 ## Email delivery and operations

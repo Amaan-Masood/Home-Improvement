@@ -56,8 +56,8 @@ export function getEnquiryEmailConfig(siteOrigin: string) {
   if (process.env.ENQUIRIES_ENABLED !== "1" || !siteOrigin.startsWith("https://")) return null;
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.ENQUIRY_EMAIL_FROM?.trim();
-  const to = process.env.ENQUIRY_EMAIL_TO?.trim();
-  if (!apiKey || !from || !to || !mailbox.test(from) || !mailbox.test(to)) return null;
+  const to = process.env.ENQUIRY_EMAIL_TO?.trim() || company.email;
+  if (!apiKey || !from || !mailbox.test(from) || !mailbox.test(to)) return null;
   return { apiKey, from, to, siteOrigin };
 }
 

@@ -28,7 +28,7 @@ try {
   assert.equal(response.headers.get("x-frame-options"), "DENY");
   assert.equal(response.headers.get("x-content-type-options"), "nosniff");
   assert(!response.headers.has("x-powered-by"));
-  for (const text of ["Book your free quotation", "Choose an option", "Choose property type", "Choose tenure type", "homeimprovementservices8@gmail.com"]) {
+  for (const text of ["Book your free quotation", "Choose an option", "Choose property type", "Choose tenure type", "contact@homeimprovementservices.uk.com"]) {
     assert(html.includes(text), text);
   }
   assert.match(html, /<fieldset[^>]+disabled/);
