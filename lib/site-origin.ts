@@ -3,7 +3,9 @@ export function getSiteOrigin(): string {
   if (!configuredUrl && process.env.NODE_ENV === "production") {
     throw new Error("Set SITE_URL to the canonical HTTPS origin before building or starting the site.");
   }
-  const url = new URL(configuredUrl || "http://localhost:3000");
+  const hostnameOnly = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
+  const origin = configuredUrl && hostnameOnly.test(configuredUrl) ? "https://" + configuredUrl : configuredUrl;
+  const url = new URL(origin || "http://localhost:3000");
 
   if (url.origin === "null" || url.href !== url.origin + "/" ||
       (url.protocol !== "https:" && (url.protocol !== "http:" || !isLoopback(url.hostname)))) {

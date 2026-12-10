@@ -12,7 +12,7 @@ The website is prepared for Hostinger’s managed Next.js hosting. Quotation enq
 
 | Variable | Value |
 | --- | --- |
-| `SITE_URL` | Final HTTPS origin with no path, e.g. `https://www.example.co.uk`. |
+| `SITE_URL` | Final HTTPS origin with no path, e.g. `https://www.example.co.uk`. A bare domain such as `www.example.co.uk` is converted to HTTPS. |
 | `SITE_NOINDEX` | Use `1` on previews. Set `0` on the public domain to publish the sitemap and permit indexing. Use hosting access controls for private staging. |
 | `ENQUIRIES_ENABLED` | Defaults to off. Set `1` once email and abuse controls are configured. |
 | `ENQUIRY_EMAIL_FROM` | Sender address on your verified Resend domain. |
